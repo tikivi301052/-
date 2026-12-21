@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #050b18;
+  --bg-midnight: #0a1428;
+  --accent-cyan: #00e5ff;
+  --accent-blue: #287bff;
+  --accent-violet: #815cff;
+  --text-primary: #f4f8ff;
+  --text-muted: rgba(244, 248, 255, 0.72);
+  --surface-panel: rgba(6, 13, 30, 0.88);
+  --surface-elevated: rgba(10, 20, 40, 0.94);
+  --border-subtle: rgba(148, 197, 255, 0.16);
+  --border-cyan: rgba(0, 229, 255, 0.32);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'IBM Plex Sans Thai', 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: 'Outfit', 'IBM Plex Sans Thai', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Solid translucent museum HUD panels (no CSS backdrop-blur over WebGL for smooth FPS on all GPUs) */
+.museum-panel {
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 48px rgba(0, 4, 16, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.museum-panel-accent {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-cyan);
+  box-shadow: 0 18px 52px rgba(0, 4, 18, 0.65), 0 0 28px rgba(0, 229, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom sleek scrollbar for info drawer when needed */
+.museum-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.museum-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.museum-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.28);
+  border-radius: 9999px;
+}
+
+@keyframes hudFadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hud-in {
+  animation: hudFadeInUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hud-in {
+    animation: none;
+  }
+}

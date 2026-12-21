@@ -1,0 +1,6 @@
+{
+  "name": "OS: BEYOND THE SCREEN",
+  "description": "Interactive 3D digital exhibition exploring how operating systems connect users, applications, and hardware behind every click.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
